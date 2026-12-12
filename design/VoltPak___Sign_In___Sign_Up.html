@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Sign Up — VoltPak</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8a4fb90983a0d7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'emerald-soft': '#ECFDF5',
+        'emerald-border': '#A7F3D0',
+        'slate-900': '#0F172A',
+        'slate-800': '#1E293B',
+        'slate-600': '#475569',
+        'slate-500': '#64748B',
+        'slate-300': '#CBD5E1',
+        'slate-200': '#E2E8F0',
+        'slate-100': '#F1F5F9',
+        'slate-50': '#F8FAFC',
+        'amber-warning': '#B45309',
+        'amber-soft': '#FEF3C7',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#3E6753',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C0EDD3',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#A4D0B8',
+        'dark-on-secondary': '#0C3726',
+        'dark-secondary-container': '#28513E',
+        'dark-on-secondary-container': '#97C2AA',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-emerald-soft selection:text-light-primary">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[44%_56%]">
+
+    <!-- Left Brand & Network Panel -->
+    <aside class="bg-slate-900 text-light-on-primary p-10 flex flex-col justify-between gap-8">
+      <a href="../voltpak-locator/VoltPakLocator.html" class="inline-flex items-center gap-gutter-sm self-start rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-border">
+        <div class="w-9 h-9 rounded bg-light-surface/10 border border-slate-600 flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13.5 2L5 13.5H11.5L10.5 22L19 10.5H12.5L13.5 2Z" fill="#059669" stroke="#68DBA9" stroke-width="1.2" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">VoltPak</span>
+      </a>
+
+      <div class="flex flex-col gap-gutter-lg max-w-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase tracking-wider">Pakistan EV Charging Network</span>
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-light-on-primary text-balance">
+          Charge across Pakistan without range anxiety.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-slate-300 text-pretty">
+          Reserve 150 kW DC fast bays on the M-2 Motorway, filter for GB/T and CCS2 connectors, and check live solar + generator load-shedding protection.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm pt-2">
+          <div class="flex items-center gap-gutter-sm text-slate-200">
+            <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">verified</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Instant 15-minute bay holds with QR start</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm text-slate-200">
+            <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">solar_power</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Real-time solar &amp; backup generator telemetry</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm text-slate-200">
+            <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">payments</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Seamless PKR/kWh billing via Raast &amp; cards</span>
+          </div>
+        </div>
+      </div>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-slate-300">
+        Islamabad · M-2 Corridor · Lahore · Karachi
+      </p>
+    </aside>
+
+    <!-- Right Auth Card Area -->
+    <main class="flex flex-col justify-center items-center p-8 bg-slate-50">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <a href="../voltpak-locator/VoltPakLocator.html" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Back to Locator</span>
+          </a>
+        </div>
+
+        <div class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <!-- Auth Mode Tabs -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-slate-100 border border-slate-200" role="tablist">
+            <button id="tab-signin" type="button" role="tab" aria-selected="true" class="auth-tab py-2 rounded bg-light-surface text-slate-900 shadow-sm transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+            </button>
+            <button id="tab-signup" type="button" role="tab" aria-selected="false" class="auth-tab py-2 rounded text-slate-600 hover:text-slate-900 transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Up</span>
+            </button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="panel-signin" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div class="flex flex-col gap-1.5">
+              <label for="si-email" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Email or +92 Mobile</label>
+              <input id="si-email" type="text" placeholder="driver@voltpak.pk or +92 300 1234567" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="si-pass" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Password</label>
+                <a href="#forgot" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="si-pass" type="password" value="••••••••••" class="w-full rounded border border-slate-200 bg-slate-50 pl-3 pr-10 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+                <button type="button" class="toggle-pw absolute right-2.5 text-slate-500 hover:text-slate-900" data-target="si-pass" aria-label="Toggle password visibility">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to VoltPak</span>
+            </button>
+          </form>
+
+          <!-- Sign Up Form (Hidden initially) -->
+          <form id="panel-signup" class="hidden flex-col gap-gutter-md" onsubmit="return false;">
+            <div class="flex flex-col gap-1.5">
+              <label for="su-name" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Full Name</label>
+              <input id="su-name" type="text" placeholder="Hamza Tariq" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="su-email" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Email or +92 Mobile</label>
+              <input id="su-email" type="text" placeholder="hamza@example.pk" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="su-ev" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Primary EV Model</label>
+              <select id="su-ev" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+                <option>BYD Atto 3 (GB/T)</option>
+                <option>Deepal S07 (GB/T)</option>
+                <option>MG ZS EV (CCS2)</option>
+                <option>Audi e-tron (CCS2)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="su-pass" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Create Password</label>
+              <div class="relative flex items-center">
+                <input id="su-pass" type="password" placeholder="Min. 8 characters" class="w-full rounded border border-slate-200 bg-slate-50 pl-3 pr-10 py-2 text-body-md text-slate-900 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+                <button type="button" class="toggle-pw absolute right-2.5 text-slate-500 hover:text-slate-900" data-target="su-pass" aria-label="Toggle password visibility">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create VoltPak Account</span>
+            </button>
+          </form>
+
+          <!-- Social Divider & Alternatives -->
+          <div class="flex items-center gap-gutter-sm">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-500">or continue with</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="inline-flex items-center justify-center gap-2 py-2 rounded border border-slate-300 bg-light-surface text-slate-900 hover:bg-slate-50 transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Google</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-2 py-2 rounded border border-slate-300 bg-light-surface text-slate-900 hover:bg-slate-50 transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Apple</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabSignIn = document.getElementById("tab-signin");
+      const tabSignUp = document.getElementById("tab-signup");
+      const panelSignIn = document.getElementById("panel-signin");
+      const panelSignUp = document.getElementById("panel-signup");
+
+      function setMode(mode) {
+        const isIn = mode === "in";
+        tabSignIn.setAttribute("aria-selected", isIn ? "true" : "false");
+        tabSignUp.setAttribute("aria-selected", isIn ? "false" : "true");
+        tabSignIn.className = isIn ? "auth-tab py-2 rounded bg-light-surface text-slate-900 shadow-sm transition-colors" : "auth-tab py-2 rounded text-slate-600 hover:text-slate-900 transition-colors";
+        tabSignUp.className = !isIn ? "auth-tab py-2 rounded bg-light-surface text-slate-900 shadow-sm transition-colors" : "auth-tab py-2 rounded text-slate-600 hover:text-slate-900 transition-colors";
+        panelSignIn.classList.toggle("hidden", !isIn);
+        panelSignIn.classList.toggle("flex", isIn);
+        panelSignUp.classList.toggle("hidden", isIn);
+        panelSignUp.classList.toggle("flex", !isIn);
+      }
+
+      tabSignIn.addEventListener("click", () => setMode("in"));
+      tabSignUp.addEventListener("click", () => setMode("up"));
+
+      document.querySelectorAll(".toggle-pw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById(btn.getAttribute("data-target"));
+          inp.type = inp.type === "password" ? "text" : "password";
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

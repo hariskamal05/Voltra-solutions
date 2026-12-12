@@ -1,0 +1,362 @@
+{
+  "entities": {
+    "ChargingStation": {
+      "title": "ChargingStation",
+      "description": "Public EV charging station hub with live port and backup power telemetry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "city": { "type": "string", "enum": ["Motorway M-2", "Lahore", "Islamabad", "Karachi"] },
+        "verified": { "type": "boolean" },
+        "pendingReview": { "type": "boolean" },
+        "listingStatus": { "type": "string", "enum": ["pending", "approved", "delisted"] },
+        "maxKw": { "type": "number" },
+        "connectors": { "type": "array" },
+        "backup": { "type": "boolean" },
+        "backupLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "backupDetail": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "solarPct": { "type": "number" },
+        "uptimePct": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "coords": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "ratePkr": { "type": "number" },
+        "pinX": { "type": "number" },
+        "pinY": { "type": "number" },
+        "ports": { "type": "array" },
+        "amenities": { "type": "array" },
+        "payoutMethod": { "type": "string", "enum": ["Raast", "IBAN", "JazzCash", "Easypaisa"] },
+        "payoutLabel": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "totalEarnedPkr": { "type": "number" },
+        "paidSessionsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "hostUid",
+        "name",
+        "address",
+        "city",
+        "verified",
+        "maxKw",
+        "connectors",
+        "backup",
+        "backupLabel",
+        "backupDetail",
+        "solarPct",
+        "uptimePct",
+        "coords",
+        "ratePkr",
+        "pinX",
+        "pinY",
+        "ports",
+        "amenities",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HostApplication": {
+      "title": "HostApplication",
+      "description": "Private host contact record isolated from public station listings.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "stationId", "hostName", "phone", "createdAt"]
+    },
+    "HostPayoutAccount": {
+      "title": "HostPayoutAccount",
+      "description": "Private host payout settlement account details strictly restricted to station owner and admin.",
+      "type": "object",
+      "properties": {
+        "stationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "payoutMethod": { "type": "string", "enum": ["Raast", "IBAN", "JazzCash", "Easypaisa"] },
+        "bankName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "accountTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "accountNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "payoutLabel": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "stationId",
+        "hostUid",
+        "hostName",
+        "phone",
+        "payoutMethod",
+        "bankName",
+        "accountTitle",
+        "accountNumber",
+        "payoutLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StationPayout": {
+      "title": "StationPayout",
+      "description": "Immutable direct-to-station settlement record created when a driver pays for a session or bay hold.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "paymentType": { "type": "string", "enum": ["hold_fee", "charging_session"] },
+        "energyKwh": { "type": "number" },
+        "amountPkr": { "type": "number" },
+        "payoutMethod": { "type": "string", "enum": ["Raast", "IBAN", "JazzCash", "Easypaisa"] },
+        "payoutDestinationMasked": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "settledAtLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["Settled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "stationId",
+        "stationName",
+        "hostUid",
+        "driverUid",
+        "driverName",
+        "paymentType",
+        "energyKwh",
+        "amountPkr",
+        "payoutMethod",
+        "payoutDestinationMasked",
+        "settledAtLabel",
+        "status",
+        "createdAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private EV driver profile, vehicle selection, and Raast wallet summary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "primaryVehicle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "homeCity": { "type": "string", "enum": ["Motorway M-2", "Lahore", "Islamabad", "Karachi"] },
+        "accountType": { "type": "string", "enum": ["driver", "vendor"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "vendorProfile": { "type": "object" },
+        "verified": { "type": "boolean" },
+        "emailVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "verificationPending": { "type": "boolean" },
+        "walletBalancePkr": { "type": "number" },
+        "energyChargedKwh": { "type": "number" },
+        "totalSessions": { "type": "number" },
+        "avgTariffPkr": { "type": "number" },
+        "fuelSavedPkr": { "type": "number" },
+        "membershipTier": { "type": "string", "enum": ["free", "plus"] },
+        "membershipRenewsAt": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "garageVehicles": { "type": "array" },
+        "voltraCard": { "type": "object" },
+        "role": { "type": "string", "enum": ["driver"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "name",
+        "initials",
+        "phone",
+        "email",
+        "primaryVehicle",
+        "verified",
+        "walletBalancePkr",
+        "energyChargedKwh",
+        "totalSessions",
+        "avgTariffPkr",
+        "fuelSavedPkr",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActiveHold": {
+      "title": "ActiveHold",
+      "description": "Driver active bay hold or live charging session under the user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "stationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "portId": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "connector": { "type": "string", "enum": ["GB/T", "CCS2", "Type 2"] },
+        "kw": { "type": "number" },
+        "holdMinutes": { "type": "number" },
+        "holdFeePkr": { "type": "number" },
+        "evModel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "expiresAt": { "type": "number" },
+        "status": { "type": "string", "enum": ["held", "charging"] },
+        "chargingStartedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "code",
+        "stationId",
+        "stationName",
+        "portId",
+        "connector",
+        "kw",
+        "holdMinutes",
+        "holdFeePkr",
+        "evModel",
+        "createdAtLabel",
+        "expiresAt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChargingSessionRecord": {
+      "title": "ChargingSessionRecord",
+      "description": "Immutable completed charging session receipt under the user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "station": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "stationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "connector": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "energyKwh": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "status": { "type": "string", "enum": ["Completed"] },
+        "payoutDestinationMasked": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "date", "station", "stationId", "connector", "energyKwh", "totalPkr", "status", "createdAt"]
+    },
+    "MarketplaceItem": {
+      "title": "MarketplaceItem",
+      "description": "EV, wallbox, or charging gear listing in the VoltPak Partner Marketplace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cat": { "type": "string", "enum": ["ev", "two-wheeler", "wallbox", "adapter"] },
+        "icon": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "badge": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "partner": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "spec1": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "spec2": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "numericPrice": { "type": "number" },
+        "leadsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Paused"] },
+        "cta": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sellerUid",
+        "cat",
+        "icon",
+        "badge",
+        "title",
+        "partner",
+        "spec1",
+        "spec2",
+        "price",
+        "numericPrice",
+        "leadsCount",
+        "status",
+        "cta",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BuyerLead": {
+      "title": "BuyerLead",
+      "description": "Marketplace inquiry containing buyer contact PII, restricted to buyer, seller, and admin.",
+      "type": "object",
+      "properties": {
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "inquiryType": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "productTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Closed"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "buyerUid",
+        "sellerUid",
+        "itemId",
+        "buyerName",
+        "phone",
+        "inquiryType",
+        "productTitle",
+        "location",
+        "status",
+        "createdAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stations/{stationId}": {
+      "schema": { "$ref": "#/entities/ChargingStation" },
+      "description": "Public EV charging station catalog and live bay availability."
+    },
+    "/hostApplications/{appId}": {
+      "schema": { "$ref": "#/entities/HostApplication" },
+      "description": "Private host contact information isolated from public station cards."
+    },
+    "/hostAccounts/{stationId}": {
+      "schema": { "$ref": "#/entities/HostPayoutAccount" },
+      "description": "Private host bank/Raast/mobile wallet settlement accounts isolated strictly to station owner and admin."
+    },
+    "/stationPayouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/StationPayout" },
+      "description": "Immutable direct-to-station settlement ledger scoped strictly to host, paying driver, and admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Driver profile, vehicle selection, and Raast wallet balance."
+    },
+    "/users/{userId}/holds/{holdId}": {
+      "schema": { "$ref": "#/entities/ActiveHold" },
+      "description": "Driver active bay reservation hold or live charging session."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChargingSessionRecord" },
+      "description": "Immutable driver charging session receipts."
+    },
+    "/marketplace/{itemId}": {
+      "schema": { "$ref": "#/entities/MarketplaceItem" },
+      "description": "Verified EV dealer and charger hardware listings."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/BuyerLead" },
+      "description": "Buyer inquiries and phone numbers restricted to buyer, seller, and admin."
+    }
+  }
+}

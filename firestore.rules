@@ -1,0 +1,659 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core hardened helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function hasVerifiedAuthPhone() {
+      return isSignedIn()
+        && ('phone_number' in request.auth.token)
+        && request.auth.token.phone_number is string
+        && request.auth.token.phone_number.size() >= 7;
+    }
+
+    function isAllowedPermanentEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && !(email.lower().matches('^.*@(mailinator|mailinator2|mailin8r|mailnesia|maildrop\\.cc|mailcatch|mailsac|yopmail|guerrillamail|guerrillamailblock|sharklasers|grr\\.la|pokemail\\.net|tempmail|temp-mail|tempmailo|tempail|tempmailer|tempr\\.email|temporarymail|temporaryemail|10minutemail|10minmail|trashmail|trash-mail|throwawaymail|throwam|getnada|nada\\.email|dispostable|mintemail|mytemp\\.email|mohmal|emailondeck|fakeinbox|fakemailgenerator|burnermail|harakirimail|tempinbox|discard\\.email|tmailor|dropmail\\.me|1secmail|tmpmail|inboxkitten|emailfake|generator\\.email|spambog|spamgourmet|spam4\\.me|spambox\\.us|spamfree24|wegwerfemail|meltmail|anonymbox|crazymailing|filzmail|incognitomail|jetable|mailexpire|mailforspam|mailnull|nomail|nospam|oneoffemail|onewaymail|quickinbox|safetymail|shitmail|shortmail|snakemail|sneakemail|supergreatmail|teleworm|thankyou2010|thisisnotmyrealemail|trashymail|whyspam\\.me|willselfdestruct|zehnminutenmail|fexpost|fexbox|mail\\.tm|mail\\.gw|internxt)(\\..*)?$'))
+        && !(email.lower().matches('^.*@.*(tempmail|temp-mail|tempemail|10minutemail|10minmail|guerrillamail|guerillamail|mailinator|yopmail|throwawaymail|trashmail|dispostable|fakeinbox|burnermail|harakirimail|sharklasers|1secmail|tmailor).*$'));
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'www.harikami@gmail.com'
+      );
+    }
+
+    // Entity validators
+    function isValidStation(data) {
+      return data.keys().hasAll([
+          'id', 'hostUid', 'name', 'address', 'city', 'verified', 'maxKw',
+          'connectors', 'backup', 'backupLabel', 'backupDetail', 'solarPct',
+          'uptimePct', 'coords', 'ratePkr', 'pinX', 'pinY', 'ports', 'amenities',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'hostUid', 'name', 'address', 'city', 'verified', 'pendingReview', 'listingStatus',
+          'maxKw', 'connectors', 'backup', 'backupLabel', 'backupDetail', 'solarPct',
+          'uptimePct', 'coords', 'ratePkr', 'pinX', 'pinY', 'ports', 'amenities',
+          'payoutMethod', 'payoutLabel', 'totalEarnedPkr', 'paidSessionsCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.hostUid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.address is string && data.address.size() >= 3 && data.address.size() <= 220
+        && data.city in ['Motorway M-2', 'Lahore', 'Islamabad', 'Karachi']
+        && data.verified is bool
+        && (!data.keys().hasAny(['pendingReview']) || data.pendingReview is bool)
+        && (!data.keys().hasAny(['listingStatus']) || data.listingStatus in ['pending', 'approved', 'delisted'])
+        && data.maxKw is number && data.maxKw >= 1 && data.maxKw <= 500
+        && data.connectors is list && data.connectors.size() >= 1 && data.connectors.size() <= 5
+        && data.connectors[0] is map
+        && data.backup is bool
+        && data.backupLabel is string && data.backupLabel.size() >= 2 && data.backupLabel.size() <= 120
+        && data.backupDetail is string && data.backupDetail.size() >= 2 && data.backupDetail.size() <= 400
+        && data.solarPct is number && data.solarPct >= 0 && data.solarPct <= 100
+        && data.uptimePct is string && data.uptimePct.size() >= 2 && data.uptimePct.size() <= 20
+        && data.coords is string && data.coords.size() >= 3 && data.coords.size() <= 64
+        && data.ratePkr is number && data.ratePkr >= 10 && data.ratePkr <= 500
+        && data.pinX is number && data.pinX >= 0 && data.pinX <= 100
+        && data.pinY is number && data.pinY >= 0 && data.pinY <= 100
+        && data.ports is list && data.ports.size() >= 1 && data.ports.size() <= 24
+        && data.ports[0] is map
+        && data.amenities is list && data.amenities.size() <= 12
+        && (data.amenities.size() == 0 || data.amenities[0] is map)
+        && (!data.keys().hasAny(['payoutMethod']) || data.payoutMethod in ['Raast', 'IBAN', 'JazzCash', 'Easypaisa'])
+        && (!data.keys().hasAny(['payoutLabel']) || (data.payoutLabel is string && data.payoutLabel.size() >= 2 && data.payoutLabel.size() <= 64))
+        && (!data.keys().hasAny(['totalEarnedPkr']) || (data.totalEarnedPkr is number && data.totalEarnedPkr >= 0 && data.totalEarnedPkr <= 100000000))
+        && (!data.keys().hasAny(['paidSessionsCount']) || (data.paidSessionsCount is number && data.paidSessionsCount >= 0 && data.paidSessionsCount <= 1000000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHostApplication(data) {
+      return data.keys().hasAll(['hostUid', 'stationId', 'hostName', 'phone', 'createdAt'])
+        && data.keys().hasOnly(['hostUid', 'stationId', 'hostName', 'phone', 'createdAt'])
+        && isValidId(data.hostUid)
+        && isValidId(data.stationId)
+        && data.hostName is string && data.hostName.size() >= 2 && data.hostName.size() <= 100
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.createdAt is timestamp;
+    }
+
+    function isValidHostAccount(data) {
+      return data.keys().hasAll([
+          'stationId', 'hostUid', 'hostName', 'phone', 'payoutMethod',
+          'bankName', 'accountTitle', 'accountNumber', 'payoutLabel', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'stationId', 'hostUid', 'hostName', 'phone', 'payoutMethod',
+          'bankName', 'accountTitle', 'accountNumber', 'payoutLabel', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.stationId)
+        && isValidId(data.hostUid)
+        && data.hostName is string && data.hostName.size() >= 2 && data.hostName.size() <= 100
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.payoutMethod in ['Raast', 'IBAN', 'JazzCash', 'Easypaisa']
+        && data.bankName is string && data.bankName.size() <= 80
+        && data.accountTitle is string && data.accountTitle.size() >= 2 && data.accountTitle.size() <= 100
+        && data.accountNumber is string && data.accountNumber.size() >= 5 && data.accountNumber.size() <= 40
+        && data.payoutLabel is string && data.payoutLabel.size() >= 2 && data.payoutLabel.size() <= 64
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStationPayout(data) {
+      return data.keys().hasAll([
+          'id', 'stationId', 'stationName', 'hostUid', 'driverUid', 'driverName',
+          'paymentType', 'energyKwh', 'amountPkr', 'payoutMethod', 'payoutDestinationMasked',
+          'settledAtLabel', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'stationId', 'stationName', 'hostUid', 'driverUid', 'driverName',
+          'paymentType', 'energyKwh', 'amountPkr', 'payoutMethod', 'payoutDestinationMasked',
+          'settledAtLabel', 'status', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.stationId)
+        && data.stationName is string && data.stationName.size() >= 2 && data.stationName.size() <= 120
+        && isValidId(data.hostUid)
+        && isValidId(data.driverUid)
+        && data.driverName is string && data.driverName.size() >= 1 && data.driverName.size() <= 100
+        && data.paymentType in ['hold_fee', 'charging_session']
+        && data.energyKwh is number && data.energyKwh >= 0 && data.energyKwh <= 500
+        && data.amountPkr is number && data.amountPkr >= 1 && data.amountPkr <= 500000
+        && data.payoutMethod in ['Raast', 'IBAN', 'JazzCash', 'Easypaisa']
+        && data.payoutDestinationMasked is string && data.payoutDestinationMasked.size() >= 2 && data.payoutDestinationMasked.size() <= 64
+        && data.settledAtLabel is string && data.settledAtLabel.size() >= 1 && data.settledAtLabel.size() <= 32
+        && data.status == 'Settled'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVendorProfile(vp) {
+      return vp is map
+        && vp.keys().hasAll([
+          'businessName', 'city', 'defaultPayoutMethod', 'defaultBankName',
+          'defaultAccountTitle', 'defaultAccountNumber'
+        ])
+        && vp.keys().hasOnly([
+          'businessName', 'city', 'defaultPayoutMethod', 'defaultBankName',
+          'defaultAccountTitle', 'defaultAccountNumber'
+        ])
+        && vp.businessName is string && vp.businessName.size() >= 2 && vp.businessName.size() <= 120
+        && vp.city in ['Motorway M-2', 'Lahore', 'Islamabad', 'Karachi']
+        && vp.defaultPayoutMethod in ['Raast', 'IBAN', 'JazzCash', 'Easypaisa']
+        && vp.defaultBankName is string && vp.defaultBankName.size() <= 80
+        && vp.defaultAccountTitle is string && vp.defaultAccountTitle.size() >= 2 && vp.defaultAccountTitle.size() <= 100
+        && vp.defaultAccountNumber is string && vp.defaultAccountNumber.size() >= 5 && vp.defaultAccountNumber.size() <= 40;
+    }
+
+    function isValidVoltraCard(vc) {
+      return vc is map
+        && vc.keys().hasAll([
+          'status', 'cardNumber', 'holderName', 'deliveryCity',
+          'deliveryAddress', 'dailyLimitPkr', 'tapAndGoEnabled'
+        ])
+        && vc.keys().hasOnly([
+          'status', 'cardNumber', 'holderName', 'deliveryCity',
+          'deliveryAddress', 'dailyLimitPkr', 'tapAndGoEnabled', 'orderedAt'
+        ])
+        && vc.status in ['none', 'ordered', 'active', 'frozen']
+        && vc.cardNumber is string && vc.cardNumber.size() >= 4 && vc.cardNumber.size() <= 32
+        && vc.holderName is string && vc.holderName.size() >= 2 && vc.holderName.size() <= 100
+        && vc.deliveryCity in ['Motorway M-2', 'Lahore', 'Islamabad', 'Karachi']
+        && vc.deliveryAddress is string && vc.deliveryAddress.size() >= 3 && vc.deliveryAddress.size() <= 220
+        && vc.dailyLimitPkr is number && vc.dailyLimitPkr >= 500 && vc.dailyLimitPkr <= 100000
+        && vc.tapAndGoEnabled is bool
+        && (!vc.keys().hasAny(['orderedAt']) || (vc.orderedAt is string && vc.orderedAt.size() >= 2 && vc.orderedAt.size() <= 32));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'name', 'initials', 'phone', 'email', 'primaryVehicle', 'verified',
+          'walletBalancePkr', 'energyChargedKwh', 'totalSessions', 'avgTariffPkr',
+          'fuelSavedPkr', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'initials', 'phone', 'email', 'primaryVehicle',
+          'homeCity', 'accountType', 'onboardingCompleted', 'vendorProfile',
+          'verified', 'emailVerified', 'phoneVerified', 'verificationPending',
+          'walletBalancePkr', 'energyChargedKwh', 'totalSessions',
+          'avgTariffPkr', 'fuelSavedPkr', 'membershipTier', 'membershipRenewsAt',
+          'garageVehicles', 'voltraCard', 'role', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 4
+        && data.phone is string && data.phone.size() <= 32
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.primaryVehicle is string && data.primaryVehicle.size() >= 2 && data.primaryVehicle.size() <= 80
+        && (!data.keys().hasAny(['homeCity']) || data.homeCity in ['Motorway M-2', 'Lahore', 'Islamabad', 'Karachi'])
+        && (!data.keys().hasAny(['accountType']) || data.accountType in ['driver', 'vendor'])
+        && (!data.keys().hasAny(['onboardingCompleted']) || data.onboardingCompleted is bool)
+        && (!data.keys().hasAny(['vendorProfile']) || isValidVendorProfile(data.vendorProfile))
+        && (!data.keys().hasAny(['membershipTier']) || data.membershipTier in ['free', 'plus'])
+        && (!data.keys().hasAny(['membershipRenewsAt']) || (data.membershipRenewsAt is string && data.membershipRenewsAt.size() >= 2 && data.membershipRenewsAt.size() <= 32))
+        && (!data.keys().hasAny(['garageVehicles']) || (
+          data.garageVehicles is list
+          && data.garageVehicles.size() <= 4
+          && (data.garageVehicles.size() < 1 || (data.garageVehicles[0] is string && data.garageVehicles[0].size() >= 2 && data.garageVehicles[0].size() <= 80))
+          && (data.garageVehicles.size() < 2 || (data.garageVehicles[1] is string && data.garageVehicles[1].size() >= 2 && data.garageVehicles[1].size() <= 80))
+          && (data.garageVehicles.size() < 3 || (data.garageVehicles[2] is string && data.garageVehicles[2].size() >= 2 && data.garageVehicles[2].size() <= 80))
+          && (data.garageVehicles.size() < 4 || (data.garageVehicles[3] is string && data.garageVehicles[3].size() >= 2 && data.garageVehicles[3].size() <= 80))
+        ))
+        && (!data.keys().hasAny(['voltraCard']) || isValidVoltraCard(data.voltraCard))
+        && data.verified is bool
+        && (!data.keys().hasAny(['emailVerified']) || data.emailVerified is bool)
+        && (!data.keys().hasAny(['phoneVerified']) || data.phoneVerified is bool)
+        && (!data.keys().hasAny(['verificationPending']) || data.verificationPending is bool)
+        && data.walletBalancePkr is number && data.walletBalancePkr >= 0 && data.walletBalancePkr <= 10000000
+        && data.energyChargedKwh is number && data.energyChargedKwh >= 0
+        && data.totalSessions is number && data.totalSessions >= 0
+        && data.avgTariffPkr is number && data.avgTariffPkr >= 0
+        && data.fuelSavedPkr is number && data.fuelSavedPkr >= 0
+        && data.role == 'driver'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActiveHold(data) {
+      return data.keys().hasAll([
+          'uid', 'code', 'stationId', 'stationName', 'portId', 'connector', 'kw',
+          'holdMinutes', 'holdFeePkr', 'evModel', 'createdAtLabel', 'expiresAt',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'code', 'stationId', 'stationName', 'portId', 'connector', 'kw',
+          'holdMinutes', 'holdFeePkr', 'evModel', 'createdAtLabel', 'expiresAt',
+          'status', 'chargingStartedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.code is string && data.code.size() >= 4 && data.code.size() <= 24
+        && isValidId(data.stationId)
+        && data.stationName is string && data.stationName.size() >= 2 && data.stationName.size() <= 120
+        && data.portId is string && data.portId.size() >= 1 && data.portId.size() <= 16
+        && data.connector in ['GB/T', 'CCS2', 'Type 2']
+        && data.kw is number && data.kw >= 1 && data.kw <= 500
+        && data.holdMinutes in [10, 20, 30, 60]
+        && data.holdFeePkr in [0, 150, 250, 300, 500]
+        && data.evModel is string && data.evModel.size() >= 2 && data.evModel.size() <= 80
+        && data.createdAtLabel is string && data.createdAtLabel.size() >= 1 && data.createdAtLabel.size() <= 32
+        && data.expiresAt is number && data.expiresAt > 0
+        && data.status in ['held', 'charging']
+        && (!data.keys().hasAny(['chargingStartedAt']) || (data.chargingStartedAt is number && data.chargingStartedAt > 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSessionRecord(data) {
+      return data.keys().hasAll([
+          'uid', 'date', 'station', 'stationId', 'connector', 'energyKwh', 'totalPkr', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'date', 'station', 'stationId', 'connector', 'energyKwh', 'totalPkr', 'status',
+          'payoutDestinationMasked', 'createdAt'
+        ])
+        && isValidId(data.uid)
+        && data.date is string && data.date.size() >= 3 && data.date.size() <= 32
+        && data.station is string && data.station.size() >= 2 && data.station.size() <= 120
+        && isValidId(data.stationId)
+        && data.connector is string && data.connector.size() >= 2 && data.connector.size() <= 40
+        && data.energyKwh is number && data.energyKwh > 0 && data.energyKwh <= 500
+        && data.totalPkr is number && data.totalPkr >= 0 && data.totalPkr <= 500000
+        && data.status == 'Completed'
+        && (!data.keys().hasAny(['payoutDestinationMasked']) || (data.payoutDestinationMasked is string && data.payoutDestinationMasked.size() >= 2 && data.payoutDestinationMasked.size() <= 64))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMarketplaceItem(data) {
+      return data.keys().hasAll([
+          'id', 'sellerUid', 'cat', 'icon', 'badge', 'title', 'partner',
+          'spec1', 'spec2', 'price', 'numericPrice', 'leadsCount', 'status', 'cta',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'sellerUid', 'cat', 'icon', 'badge', 'title', 'partner',
+          'spec1', 'spec2', 'price', 'numericPrice', 'leadsCount', 'status', 'cta',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.sellerUid)
+        && data.cat in ['ev', 'two-wheeler', 'wallbox', 'adapter']
+        && data.icon is string && data.icon.size() >= 2 && data.icon.size() <= 40
+        && data.badge is string && data.badge.size() >= 2 && data.badge.size() <= 40
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.partner is string && data.partner.size() >= 2 && data.partner.size() <= 100
+        && data.spec1 is string && data.spec1.size() >= 1 && data.spec1.size() <= 60
+        && data.spec2 is string && data.spec2.size() >= 1 && data.spec2.size() <= 60
+        && data.price is string && data.price.size() >= 2 && data.price.size() <= 40
+        && data.numericPrice is number && data.numericPrice >= 100 && data.numericPrice <= 200000000
+        && data.leadsCount is number && data.leadsCount >= 0
+        && data.status in ['Active', 'Paused']
+        && data.cta is string && data.cta.size() >= 2 && data.cta.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBuyerLead(data) {
+      return data.keys().hasAll([
+          'buyerUid', 'sellerUid', 'itemId', 'buyerName', 'phone', 'inquiryType',
+          'productTitle', 'location', 'status', 'createdAtLabel', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'buyerUid', 'sellerUid', 'itemId', 'buyerName', 'phone', 'inquiryType',
+          'productTitle', 'location', 'status', 'createdAtLabel', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.buyerUid)
+        && isValidId(data.sellerUid)
+        && isValidId(data.itemId)
+        && data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 100
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.inquiryType is string && data.inquiryType.size() >= 2 && data.inquiryType.size() <= 40
+        && data.productTitle is string && data.productTitle.size() >= 2 && data.productTitle.size() <= 120
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 100
+        && data.status in ['New', 'Contacted', 'Closed']
+        && data.createdAtLabel is string && data.createdAtLabel.size() >= 1 && data.createdAtLabel.size() <= 32
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Connectivity health check path
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Bootstrapped admin collection (owner can verify own status; admins can manage grants)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(uid)
+        && incoming().keys().hasAll(['uid', 'grantedBy', 'createdAt'])
+        && incoming().keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt'])
+        && incoming().uid == uid
+        && incoming().grantedBy == request.auth.uid
+        && (!incoming().keys().hasAny(['email']) || (incoming().email is string && incoming().email.size() >= 3 && incoming().email.size() <= 160))
+        && incoming().createdAt is timestamp;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    // Public Charging Stations (no PII)
+    match /stations/{stationId} {
+      allow get: if isValidId(stationId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(stationId)
+        && isValidStation(incoming())
+        && incoming().id == stationId
+        && incoming().hostUid == request.auth.uid
+        && (isAdmin() || !incoming().keys().hasAny(['listingStatus']) || incoming().listingStatus == 'pending')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(stationId)
+        && isValidStation(incoming())
+        && incoming().id == existing().id
+        && incoming().hostUid == existing().hostUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().hostUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'address', 'ratePkr', 'backup', 'backupLabel', 'backupDetail',
+              'ports', 'connectors', 'payoutMethod', 'payoutLabel', 'updatedAt'
+            ])) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['ports', 'connectors', 'updatedAt']) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly([
+              'ports', 'connectors', 'totalEarnedPkr', 'paidSessionsCount', 'updatedAt'
+            ]) &&
+            (!incoming().keys().hasAny(['totalEarnedPkr']) || !existing().keys().hasAny(['totalEarnedPkr']) ||
+              incoming().totalEarnedPkr >= existing().totalEarnedPkr) &&
+            (!incoming().keys().hasAny(['paidSessionsCount']) || !existing().keys().hasAny(['paidSessionsCount']) ||
+              incoming().paidSessionsCount >= existing().paidSessionsCount))
+        );
+      allow delete: if isSignedIn()
+        && isValidId(stationId)
+        && (isAdmin() || existing().hostUid == request.auth.uid);
+    }
+
+    // Isolated Host Contact Submissions (PII)
+    match /hostApplications/{appId} {
+      allow get: if isSignedIn() && isValidId(appId) && (isAdmin() || existing().hostUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || existing().hostUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && isValidId(appId)
+        && isValidHostApplication(incoming())
+        && incoming().hostUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/stations/$(incoming().stationId));
+      allow update, delete: if isAdmin() && isValidId(appId);
+    }
+
+    // Isolated Host Payout Settlement Accounts (PII restricted to owner & admin)
+    match /hostAccounts/{stationId} {
+      allow get: if isSignedIn()
+        && isValidId(stationId)
+        && (isAdmin() || existing().hostUid == request.auth.uid);
+      allow list: if isSignedIn()
+        && (isAdmin() || existing().hostUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && isValidId(stationId)
+        && isValidHostAccount(incoming())
+        && incoming().stationId == stationId
+        && incoming().hostUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/stations/$(stationId))
+        && get(/databases/$(database)/documents/stations/$(stationId)).data.hostUid == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidId(stationId)
+        && isValidHostAccount(incoming())
+        && incoming().stationId == existing().stationId
+        && incoming().hostUid == existing().hostUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().hostUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'hostName', 'phone', 'payoutMethod', 'bankName', 'accountTitle',
+              'accountNumber', 'payoutLabel', 'updatedAt'
+            ]))
+        );
+      allow delete: if isSignedIn()
+        && isValidId(stationId)
+        && (isAdmin() || existing().hostUid == request.auth.uid);
+    }
+
+    // Immutable Direct-to-Station Settlement Ledger
+    match /stationPayouts/{payoutId} {
+      allow get: if isSignedIn()
+        && isValidId(payoutId)
+        && (isAdmin() || existing().hostUid == request.auth.uid || existing().driverUid == request.auth.uid);
+      allow list: if isSignedIn()
+        && (isAdmin() || existing().hostUid == request.auth.uid || existing().driverUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && isValidId(payoutId)
+        && isValidStationPayout(incoming())
+        && incoming().id == payoutId
+        && incoming().driverUid == request.auth.uid
+        && incoming().status == 'Settled'
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/stations/$(incoming().stationId))
+        && get(/databases/$(database)/documents/stations/$(incoming().stationId)).data.hostUid == incoming().hostUid;
+      allow update, delete: if isAdmin() && isValidId(payoutId);
+    }
+
+    // Private Driver & Vendor Profiles & Subcollections
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && isAllowedPermanentEmail(incoming().email)
+        && incoming().uid == userId
+        && (!incoming().keys().hasAny(['emailVerified']) || incoming().emailVerified == (request.auth.token.email_verified == true))
+        && (!incoming().keys().hasAny(['phoneVerified']) || incoming().phoneVerified == hasVerifiedAuthPhone())
+        && (incoming().verified == false || request.auth.token.email_verified == true || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'initials', 'phone', 'primaryVehicle', 'homeCity',
+              'accountType', 'onboardingCompleted', 'vendorProfile', 'garageVehicles', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'walletBalancePkr', 'energyChargedKwh', 'totalSessions',
+              'avgTariffPkr', 'fuelSavedPkr', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'membershipTier', 'membershipRenewsAt', 'walletBalancePkr', 'updatedAt'
+            ]) ||
+            (incoming().diff(existing()).affectedKeys().hasOnly([
+              'emailVerified', 'phoneVerified', 'verificationPending', 'verified', 'phone', 'updatedAt'
+            ]) &&
+              (!incoming().keys().hasAny(['emailVerified']) || incoming().emailVerified == false || request.auth.token.email_verified == true) &&
+              (!incoming().keys().hasAny(['phoneVerified']) || incoming().phoneVerified == false || hasVerifiedAuthPhone()) &&
+              (incoming().verified == false || request.auth.token.email_verified == true) &&
+              (!incoming().keys().hasAny(['verificationPending']) || incoming().verificationPending == true || (request.auth.token.email_verified == true && hasVerifiedAuthPhone())))
+          ))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Active Hold / Live Charging Session (Master Gate checks parent /users/$(userId))
+      match /holds/{holdId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(holdId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin()) && existing().uid == userId;
+        allow create: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(holdId)
+          && isOwner(userId)
+          && isValidActiveHold(incoming())
+          && incoming().uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && exists(/databases/$(database)/documents/stations/$(incoming().stationId));
+        allow update: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(holdId)
+          && isValidActiveHold(incoming())
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && exists(/databases/$(database)/documents/stations/$(incoming().stationId))
+          && (
+            isAdmin() ||
+            (isOwner(userId) &&
+              existing().status == 'held' &&
+              incoming().status == 'charging' &&
+              incoming().stationId == existing().stationId &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'status', 'chargingStartedAt', 'updatedAt'
+              ])) ||
+            (isOwner(userId) &&
+              existing().status == 'held' &&
+              incoming().status == 'held' &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'code', 'stationId', 'stationName', 'portId', 'connector', 'kw',
+                'holdMinutes', 'holdFeePkr', 'evModel', 'createdAtLabel', 'expiresAt', 'updatedAt'
+              ]))
+          );
+        allow delete: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(holdId)
+          && (isOwner(userId) || isAdmin());
+      }
+
+      // Immutable Completed Charging Sessions
+      match /sessions/{sessionId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin()) && existing().uid == userId;
+        allow create: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidSessionRecord(incoming())
+          && incoming().uid == userId
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && exists(/databases/$(database)/documents/stations/$(incoming().stationId));
+        allow update, delete: if isAdmin() && isValidId(userId) && isValidId(sessionId);
+      }
+    }
+
+    // Public Partner Marketplace Catalog (no PII)
+    match /marketplace/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(itemId)
+        && isValidMarketplaceItem(incoming())
+        && incoming().id == itemId
+        && incoming().sellerUid == request.auth.uid
+        && incoming().leadsCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(itemId)
+        && isValidMarketplaceItem(incoming())
+        && incoming().id == existing().id
+        && incoming().sellerUid == existing().sellerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().sellerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'price', 'numericPrice', 'status', 'spec1', 'spec2', 'updatedAt'
+            ])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['leadsCount', 'updatedAt']) &&
+            incoming().leadsCount == existing().leadsCount + 1)
+        );
+      allow delete: if isSignedIn()
+        && isValidId(itemId)
+        && (isAdmin() || existing().sellerUid == request.auth.uid);
+    }
+
+    // Isolated Buyer Leads (PII restricted to buyer, seller, or admin)
+    match /leads/{leadId} {
+      allow get: if isSignedIn()
+        && isValidId(leadId)
+        && (isAdmin() || existing().buyerUid == request.auth.uid || existing().sellerUid == request.auth.uid);
+      allow list: if isSignedIn()
+        && (isAdmin() || existing().buyerUid == request.auth.uid || existing().sellerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && isValidId(leadId)
+        && isValidBuyerLead(incoming())
+        && incoming().buyerUid == request.auth.uid
+        && incoming().status == 'New'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/marketplace/$(incoming().itemId))
+        && get(/databases/$(database)/documents/marketplace/$(incoming().itemId)).data.sellerUid == incoming().sellerUid;
+      allow update: if isSignedIn()
+        && isValidId(leadId)
+        && isValidBuyerLead(incoming())
+        && incoming().buyerUid == existing().buyerUid
+        && incoming().sellerUid == existing().sellerUid
+        && incoming().itemId == existing().itemId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().sellerUid == request.auth.uid &&
+            existing().status != 'Closed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isSignedIn()
+        && isValidId(leadId)
+        && (isAdmin() || existing().sellerUid == request.auth.uid);
+    }
+  }
+}

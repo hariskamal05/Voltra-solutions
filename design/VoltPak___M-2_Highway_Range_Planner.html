@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-2 Highway Range Planner — VoltPak</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8a4fb90983a0d7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'emerald-soft': '#ECFDF5',
+        'emerald-border': '#A7F3D0',
+        'slate-900': '#0F172A',
+        'slate-800': '#1E293B',
+        'slate-600': '#475569',
+        'slate-500': '#64748B',
+        'slate-300': '#CBD5E1',
+        'slate-200': '#E2E8F0',
+        'slate-100': '#F1F5F9',
+        'slate-50': '#F8FAFC',
+        'amber-warning': '#B45309',
+        'amber-soft': '#FEF3C7',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#3E6753',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C0EDD3',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#A4D0B8',
+        'dark-on-secondary': '#0C3726',
+        'dark-secondary-container': '#28513E',
+        'dark-on-secondary-container': '#97C2AA',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-emerald-soft selection:text-light-primary">
+  <div id="app-root" class="min-h-screen flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../voltpak-locator/VoltPakLocator.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Back to Locator</span>
+          </a>
+
+          <div class="h-5 w-px bg-slate-200 hidden sm:block" aria-hidden="true"></div>
+
+          <a href="../voltpak-locator/VoltPakLocator.html" class="hidden sm:flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13.5 2L5 13.5H11.5L10.5 22L19 10.5H12.5L13.5 2Z" fill="#059669" stroke="#68DBA9" stroke-width="1.2" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">VoltPak</span>
+          </a>
+        </div>
+
+        <a href="../station-details/StationDetails.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve Recommended Stop</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Route Configurator Bar -->
+      <section aria-label="Trip Parameters" class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider">Expressway Telemetry</span>
+            <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-slate-900">M-2 Highway Range Planner</h1>
+          </div>
+
+          <!-- Direction Switch -->
+          <div class="inline-flex rounded-full border border-slate-200 bg-slate-100 p-1 self-start">
+            <button id="dir-isb-lhr" type="button" aria-pressed="true" class="dir-btn px-gutter-md py-1.5 rounded-full bg-slate-900 text-light-on-primary transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Islamabad → Lahore</span>
+            </button>
+            <button id="dir-lhr-isb" type="button" aria-pressed="false" class="dir-btn px-gutter-md py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Lahore → Islamabad</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inputs Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-2 border-t border-slate-100">
+          <div class="flex flex-col gap-1.5">
+            <label for="ev-model" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">EV Model &amp; Connector</label>
+            <select id="ev-model" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+              <option value="atto3" selected>BYD Atto 3 (60.5 kWh · GB/T)</option>
+              <option value="deepal">Deepal S07 (66.8 kWh · GB/T)</option>
+              <option value="mgzs">MG ZS EV (51.1 kWh · CCS2)</option>
+              <option value="etron">Audi e-tron 55 (95.0 kWh · CCS2)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="start-soc" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Starting Battery SoC</label>
+              <span id="soc-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">85%</span>
+            </div>
+            <input id="start-soc" type="range" min="50" max="100" step="5" value="85" class="w-full accent-light-primary cursor-pointer mt-1.5">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="cruise-speed" data-design-text-token="label-md" class="font-label text-label-md text-slate-900">M-2 Cruising Speed</label>
+            <select id="cruise-speed" class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900 focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+              <option value="100">100 km/h (Eco · 16.5 kWh/100km)</option>
+              <option value="115" selected>115 km/h (Balanced · 18.5 kWh/100km)</option>
+              <option value="120">120 km/h (Express · 20.5 kWh/100km)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="rounded border border-slate-200 bg-slate-50 px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600">Total Distance</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-slate-900 tabular-nums">375 km</span>
+          </div>
+          <div class="rounded border border-emerald-border bg-emerald-soft px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Charging Stops</span>
+            <span id="metric-stops" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">1 Stop (22 min)</span>
+          </div>
+          <div class="rounded border border-slate-200 bg-slate-50 px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600">Est. Charging Cost</span>
+            <span id="metric-cost" data-design-text-token="headline-md" class="font-mono text-headline-md text-slate-900 tabular-nums">PKR 3,080</span>
+          </div>
+          <div class="rounded border border-slate-200 bg-slate-50 px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600">Arrival SoC</span>
+            <span id="metric-arrival" data-design-text-token="headline-md" class="font-mono text-headline-md text-slate-900 tabular-nums">32%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Split: Stop-by-Stop Timeline + SoC Profile Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-gutter-xl items-start">
+
+        <!-- Left: Stop-by-Stop Timeline -->
+        <section aria-label="Route Stops" class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">Stop-by-Stop Battery Plan</h2>
+            <span id="route-connector-badge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-0.5 rounded bg-slate-100 text-slate-900">GB/T Compatible</span>
+          </div>
+
+          <div id="timeline-list" class="flex flex-col gap-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Right: Battery SoC & Salt Range Chart + Assurance -->
+        <aside aria-label="Battery SoC Profile" class="lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+          <div class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-slate-900">Battery SoC &amp; Salt Range Profile</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">20% Floor Protected</span>
+            </div>
+
+            <!-- SVG SoC Curve -->
+            <div class="rounded border border-slate-200 bg-slate-50 p-gutter-md">
+              <svg id="soc-chart" viewBox="0 0 420 200" class="w-full h-auto" aria-label="Battery State of Charge across M-2 Motorway">
+                <!-- Grid lines -->
+                <line x1="36" y1="20" x2="400" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="36" y1="60" x2="400" y2="60" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="36" y1="100" x2="400" y2="100" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="36" y1="140" x2="400" y2="140" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="36" y1="170" x2="400" y2="170" stroke="#CBD5E1" stroke-width="1"></line>
+
+                <!-- Y-axis labels -->
+                <text x="6" y="24" fill="#64748B" font-family="Source Code Pro, monospace" font-size="10">100%</text>
+                <text x="12" y="104" fill="#64748B" font-family="Source Code Pro, monospace" font-size="10">50%</text>
+                <text x="12" y="144" fill="#B45309" font-family="Source Code Pro, monospace" font-size="10">20%</text>
+                <text x="18" y="174" fill="#64748B" font-family="Source Code Pro, monospace" font-size="10">0%</text>
+
+                <!-- Dynamic polyline populated by JS -->
+                <polyline id="soc-line" fill="none" stroke="#006948" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="36,42 155,105 215,120 215,50 400,122"></polyline>
+                <g id="soc-dots"></g>
+
+                <!-- X-axis labels -->
+                <text x="36" y="190" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="10">0 km</text>
+                <text x="196" y="190" fill="#006948" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Bhera (185 km)</text>
+                <text x="358" y="190" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="10">375 km</text>
+              </svg>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">
+              Accounts for the +520m Kallar Kahar Salt Range climb and highway AC load. Every recommended stop includes solar + diesel backup.
+            </p>
+          </div>
+
+          <div class="rounded-md border border-emerald-border bg-emerald-soft p-gutter-lg flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-emerald-brand shrink-0 mt-0.5" aria-hidden="true">solar_power</span>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-slate-900">100% Load-Shedding Proof Corridor</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-700">
+                Both Kallar Kahar and Bhera M-2 hubs run hybrid solar arrays with automatic diesel backup so you are never stranded.
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const MODELS = {
+        atto3: { name: "BYD Atto 3", kwh: 60.5, connector: "GB/T", maxChargeKw: 88 },
+        deepal: { name: "Deepal S07", kwh: 66.8, connector: "GB/T", maxChargeKw: 110 },
+        mgzs: { name: "MG ZS EV", kwh: 51.1, connector: "CCS2", maxChargeKw: 76 },
+        etron: { name: "Audi e-tron 55", kwh: 95.0, connector: "CCS2", maxChargeKw: 150 }
+      };
+
+      const CONSUMPTION = {
+        100: 16.5,
+        115: 18.5,
+        120: 20.5
+      };
+
+      let state = {
+        direction: "isb-lhr",
+        model: "atto3",
+        startSoc: 85,
+        speed: 115
+      };
+
+      const timelineList = document.getElementById("timeline-list");
+      const socDisplay = document.getElementById("soc-display");
+      const metricStops = document.getElementById("metric-stops");
+      const metricCost = document.getElementById("metric-cost");
+      const metricArrival = document.getElementById("metric-arrival");
+      const badgeEl = document.getElementById("route-connector-badge");
+      const socLine = document.getElementById("soc-line");
+      const socDots = document.getElementById("soc-dots");
+
+      function computeRoute() {
+        const m = MODELS[state.model];
+        const whPerKm = CONSUMPTION[state.speed];
+        const origin = state.direction === "isb-lhr" ? "Islamabad F-7 Markaz" : "Lahore Packages Mall";
+        const dest = state.direction === "isb-lhr" ? "Lahore Packages Mall" : "Islamabad F-7 Markaz";
+
+        // Distance to Bhera is 185 km from ISB, 190 km from LHR
+        const leg1Km = state.direction === "isb-lhr" ? 185 : 190;
+        const leg2Km = 375 - leg1Km;
+        const saltClimbExtra = state.direction === "isb-lhr" ? 1.06 : 1.04;
+
+        const usedLeg1Pct = Math.round(((leg1Km * whPerKm * saltClimbExtra) / 100 / m.kwh) * 100);
+        const arriveBhera = Math.max(12, state.startSoc - usedLeg1Pct);
+
+        const targetBhera = 80;
+        const chargePct = Math.max(0, targetBhera - arriveBhera);
+        const chargeKwh = Math.round((chargePct / 100) * m.kwh);
+        const chargeMin = Math.max(10, Math.round((chargeKwh / Math.min(m.maxChargeKw, 150)) * 60));
+        const chargeCost = chargeKwh * 110;
+
+        const usedLeg2Pct = Math.round(((leg2Km * whPerKm) / 100 / m.kwh) * 100);
+        const arriveDest = Math.max(14, targetBhera - usedLeg2Pct);
+
+        socDisplay.textContent = `${state.startSoc}%`;
+        metricStops.textContent = `1 Stop (${chargeMin} min)`;
+        metricCost.textContent = `PKR ${chargeCost.toLocaleString("en-US")}`;
+        metricArrival.textContent = `${arriveDest}%`;
+        badgeEl.textContent = `${m.connector} Verified`;
+
+        const stops = [
+          {
+            title: origin,
+            km: "0 km",
+            tag: "Departure",
+            tagCls: "bg-slate-900 text-light-on-primary",
+            detail: `Depart with ${state.startSoc}% battery (${Math.round((state.startSoc / 100) * m.kwh)} kWh available).`,
+            action: false
+          },
+          {
+            title: "Kallar Kahar Salt Range Station",
+            km: state.direction === "isb-lhr" ? "128 km" : "247 km",
+            tag: "Backup Stop",
+            tagCls: "bg-slate-100 text-slate-600",
+            detail: `90 kW DC · Solar + Gen Backup · ${m.connector} available if extra top-up needed.`,
+            action: false
+          },
+          {
+            title: "Bhera Service Area Superhub",
+            km: `${leg1Km} km`,
+            tag: "Recommended Stop",
+            tagCls: "bg-emerald-soft text-light-primary",
+            detail: `Arrive at ${arriveBhera}% SoC → Charge to ${targetBhera}% in ~${chargeMin} min (${chargeKwh} kWh · PKR ${chargeCost.toLocaleString("en-US")}) on 150 kW Solar+Diesel Hub.`,
+            action: true
+          },
+          {
+            title: dest,
+            km: "375 km",
+            tag: "Destination",
+            tagCls: "bg-slate-900 text-light-on-primary",
+            detail: `Arrive with ${arriveDest}% SoC remaining (~${Math.round((arriveDest / 100) * m.kwh)} kWh buffer).`,
+            action: false
+          }
+        ];
+
+        timelineList.innerHTML = stops.map((s) => `
+          <div class="rounded-md border ${s.action ? "border-emerald-brand bg-emerald-soft/30" : "border-slate-200 bg-light-surface"} p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2 py-0.5 rounded bg-slate-100 text-slate-900 tabular-nums">${s.km}</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-slate-900">${s.title}</h3>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full ${s.tagCls}">${s.tag}</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">${s.detail}</p>
+            ${s.action ? `
+              <div class="pt-1 flex items-center gap-gutter-sm">
+                <a href="../station-details/StationDetails.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Reserve Bay at Bhera</span>
+                </a>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+
+        // Update SVG Chart
+        const y = (pct) => Math.round(170 - (pct / 100) * 150);
+        const y0 = y(state.startSoc);
+        const yBheraArr = y(arriveBhera);
+        const yBheraDep = y(targetBhera);
+        const yDest = y(arriveDest);
+        const pts = `36,${y0} 215,${yBheraArr} 215,${yBheraDep} 400,${yDest}`;
+        socLine.setAttribute("points", pts);
+        socDots.innerHTML = `
+          <circle cx="36" cy="${y0}" r="4.5" fill="#0F172A" />
+          <circle cx="215" cy="${yBheraArr}" r="4.5" fill="#006948" />
+          <circle cx="215" cy="${yBheraDep}" r="4.5" fill="#006948" />
+          <circle cx="400" cy="${yDest}" r="4.5" fill="#0F172A" />
+        `;
+      }
+
+      document.getElementById("ev-model").addEventListener("change", (e) => { state.model = e.target.value; computeRoute(); });
+      document.getElementById("start-soc").addEventListener("input", (e) => { state.startSoc = Number(e.target.value); computeRoute(); });
+      document.getElementById("cruise-speed").addEventListener("change", (e) => { state.speed = Number(e.target.value); computeRoute(); });
+
+      document.querySelectorAll(".dir-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.direction = btn.id === "dir-isb-lhr" ? "isb-lhr" : "lhr-isb";
+          document.querySelectorAll(".dir-btn").forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.className = active
+              ? "dir-btn px-gutter-md py-1.5 rounded-full bg-slate-900 text-light-on-primary transition-colors"
+              : "dir-btn px-gutter-md py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition-colors";
+          });
+          computeRoute();
+        });
+      });
+
+      computeRoute();
+    })();
+  </script>
+
+
+</body></html>

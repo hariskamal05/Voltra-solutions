@@ -1,0 +1,911 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltPak — Pakistan EV Charging Locator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8a4fb90983a0d7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'emerald-soft': '#ECFDF5',
+        'emerald-border': '#A7F3D0',
+        'slate-900': '#0F172A',
+        'slate-800': '#1E293B',
+        'slate-600': '#475569',
+        'slate-500': '#64748B',
+        'slate-300': '#CBD5E1',
+        'slate-200': '#E2E8F0',
+        'slate-100': '#F1F5F9',
+        'slate-50': '#F8FAFC',
+        'amber-warning': '#B45309',
+        'amber-soft': '#FEF3C7',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#3E6753',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C0EDD3',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#A4D0B8',
+        'dark-on-secondary': '#0C3726',
+        'dark-secondary-container': '#28513E',
+        'dark-on-secondary-container': '#97C2AA',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .map-grid-bg {
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .station-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .station-scroll::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    .station-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-emerald-soft selection:text-light-primary">
+  <div id="app-root" class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-slate-200">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <div class="w-9 h-9 rounded bg-slate-900 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13.5 2L5 13.5H11.5L10.5 22L19 10.5H12.5L13.5 2Z" fill="#059669" stroke="#68DBA9" stroke-width="1.2" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-slate-900 tracking-tight">VoltPak</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-1.5 py-0.5 rounded bg-emerald-soft text-light-primary">PK</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-m2-planner" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-emerald-brand" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">M-2 Highway Range Planner</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-list-charger" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">List Your Charger</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Filter Bar -->
+      <div class="bg-light-surface border-t border-slate-100 px-page-margin py-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- Search Input + City Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm flex-1 min-w-[280px]">
+            <!-- COMPONENT: searchbar-standard -->
+            <form id="station-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full sm:w-64 shrink-0" onsubmit="return false;">
+              <span class="material-symbols-outlined text-[18px] text-slate-500 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" aria-label="Search stations, cities, or motorway stops" placeholder="Search city, mall, or M-2 stop..." class="w-full pl-9 pr-3 py-1.5 rounded border border-slate-200 bg-slate-50 text-body-md text-slate-900 placeholder:text-slate-500 focus:bg-light-surface focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand focus:outline-none transition-colors duration-state-change">
+            </form>
+
+            <!-- City Pills -->
+            <div id="city-pills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by city or corridor">
+              <button data-city="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-slate-900 text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All Cities</span>
+              </button>
+              <button data-city="Motorway M-2" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Motorway M-2</span>
+              </button>
+              <button data-city="Lahore" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Lahore</span>
+              </button>
+              <button data-city="Islamabad" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Islamabad</span>
+              </button>
+              <button data-city="Karachi" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Karachi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Connector Chips + Toggles -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="chip-gbt" data-connector="GB/T" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" type="button" class="connector-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-900 hover:border-emerald-brand hover:bg-emerald-soft transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-emerald-brand" aria-hidden="true">ev_station</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">GB/T (BYD / Deepal)</span>
+            </button>
+
+            <button id="chip-ccs2" data-connector="CCS2" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" type="button" class="connector-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-900 hover:border-emerald-brand hover:bg-emerald-soft transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-emerald-brand" aria-hidden="true">electrical_services</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">CCS2 (MG / Audi)</span>
+            </button>
+
+            <div class="h-5 w-px bg-slate-200 hidden xl:block" aria-hidden="true"></div>
+
+            <label id="toggle-dc-label" data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface cursor-pointer hover:bg-slate-50 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-900">DC Fast 60kW+</span>
+              <button id="toggle-dc" type="button" role="switch" aria-checked="false" aria-label="DC Fast 60kW+" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-300 transition-colors duration-state-change ease-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-surface shadow-sm transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label id="toggle-backup-label" data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface cursor-pointer hover:bg-slate-50 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-900">Solar / Gen Backup</span>
+              <button id="toggle-backup" type="button" role="switch" aria-checked="false" aria-label="Solar / Gen Backup" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-300 transition-colors duration-state-change ease-state-change">
+                <span class="toggle-thumb pointer-events-none inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-surface shadow-sm transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Screen: Left 40% List / Right 60% Map -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[40%_60%] items-stretch">
+
+      <!-- Left 40%: Scrollable EV Station List -->
+      <section aria-label="EV Charging Stations" class="flex flex-col border-r border-slate-200 bg-slate-50 lg:max-h-[calc(100vh-125px)]">
+        <!-- List Summary Bar -->
+        <div class="px-page-margin py-gutter-md bg-light-surface border-b border-slate-200 flex items-center justify-between gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="station-count" data-design-text-token="label-lg" class="font-label text-label-lg text-slate-900 tabular-nums">7 stations</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">live bay status</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-light-primary">
+            <span class="w-2 h-2 rounded-full bg-emerald-brand" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Grid &amp; Solar Telemetry Active</span>
+          </span>
+        </div>
+
+        <!-- Scrollable Card Stack -->
+        <div id="station-list" class="station-scroll flex-1 overflow-y-auto p-page-margin flex flex-col gap-gutter-lg"></div>
+      </section>
+
+      <!-- Right 60%: Full-Height Interactive Map -->
+      <section aria-label="Interactive Charging Map" class="relative min-h-[540px] lg:min-h-[calc(100vh-125px)] lg:sticky lg:top-[125px] bg-slate-100 overflow-hidden">
+        <div id="map-canvas" class="map-grid-bg relative w-full h-full min-h-[540px] lg:min-h-[calc(100vh-125px)] select-none overflow-hidden">
+
+          <!-- Stylized Vector Map Layer (Pakistan EV Corridor & Urban Hubs) -->
+          <svg id="map-vector-layer" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
+            <path d="M 80 70 Q 320 40 620 90 T 920 180 L 940 740 L 60 740 Z" fill="#F8FAFC" opacity="0.7"></path>
+            <path d="M 180 60 C 220 220, 140 360, 170 540 C 190 650, 130 720, 110 780" stroke="#CBD5E1" stroke-width="5" fill="none" stroke-linecap="round"></path>
+            <path d="M 520 90 C 480 210, 410 300, 340 420" stroke="#CBD5E1" stroke-width="3" fill="none" stroke-linecap="round"></path>
+
+            <!-- Major Highway Network -->
+            <path d="M 480 120 L 690 250 L 790 360" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 6" fill="none"></path>
+            <path d="M 140 660 L 340 620 L 520 670" stroke="#CBD5E1" stroke-width="4" fill="none"></path>
+
+            <!-- M-2 Motorway Primary Corridor -->
+            <path d="M 470 115 C 460 180, 495 225, 530 270 C 570 315, 625 340, 740 365" stroke="#059669" stroke-width="4.5" stroke-opacity="0.35" fill="none" stroke-linecap="round"></path>
+            <path d="M 470 115 C 460 180, 495 225, 530 270 C 570 315, 625 340, 740 365" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" fill="none" stroke-linecap="round"></path>
+
+            <!-- City & Corridor Labels -->
+            <text x="455" y="88" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">ISLAMABAD</text>
+            <text x="790" y="302" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">LAHORE</text>
+            <text x="535" y="242" fill="#006948" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">M-2 MOTORWAY CORRIDOR</text>
+
+            <!-- Karachi Coastal Hub Inset Box -->
+            <rect x="45" y="535" width="330" height="215" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <path d="M 55 710 Q 190 690 365 730" stroke="#CBD5E1" stroke-width="6" fill="none"></path>
+            <path d="M 85 655 L 225 635 L 340 615" stroke="#94A3B8" stroke-width="2.5" fill="none"></path>
+            <text x="68" y="564" fill="#0F172A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700">KARACHI METRO HUB</text>
+            <text x="275" y="564" fill="#475569" font-family="Source Code Pro, monospace" font-size="11">SOUTH COAST</text>
+          </svg>
+
+          <!-- Map Pin Layer -->
+          <div id="map-pins-layer" class="absolute inset-0 z-10"></div>
+
+          <!-- Top-Left Map Legend -->
+          <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-slate-200 shadow-sm">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-900">60kW+ DC Fast</span>
+            </span>
+            <span class="text-slate-300" aria-hidden="true">|</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-slate-900 inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-900">AC / Standard</span>
+            </span>
+          </div>
+
+          <!-- Top-Right Map Zoom & Recenter Controls -->
+          <div class="absolute top-4 right-4 z-20 flex flex-col gap-1.5">
+            <button id="map-zoom-in" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Zoom in map" class="inline-flex items-center justify-center w-9 h-9 rounded border border-slate-200 bg-light-surface text-slate-900 hover:bg-slate-100 shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+            <button id="map-zoom-out" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Zoom out map" class="inline-flex items-center justify-center w-9 h-9 rounded border border-slate-200 bg-light-surface text-slate-900 hover:bg-slate-100 shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+            <button id="map-recenter" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset map view" class="inline-flex items-center justify-center w-9 h-9 rounded border border-slate-200 bg-light-surface text-slate-900 hover:bg-slate-100 shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+            </button>
+          </div>
+
+          <!-- Bottom-Right Floating Selected Station Card Popover -->
+          <div id="map-popover" class="absolute bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-20"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- M-2 Highway Range Planner Modal -->
+    <div id="modal-m2" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-m2-title">
+      <div class="bg-light-surface border border-slate-200 rounded-lg max-w-lg w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider">Corridor Telemetry</span>
+            <h2 id="modal-m2-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">M-2 Highway Range Planner (Islamabad ↔ Lahore)</h2>
+          </div>
+          <button id="close-m2-modal" type="button" aria-label="Close planner" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-slate-100 text-slate-600">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-slate-600">
+          375 km expressway route with 100% solar/diesel backup coverage at major service areas. Ideal for BYD Atto 3, Deepal S07, MG ZS EV, and Audi e-tron.
+        </p>
+        <div class="flex flex-col gap-gutter-sm border border-slate-200 rounded-md p-gutter-md bg-slate-50">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-label text-label-md text-slate-900">1. Islamabad F-7 Markaz Hub</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">0 km · 120 kW</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-label text-label-md text-slate-900">2. Kallar Kahar Salt Range Stop</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">128 km · 90 kW</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-label text-label-md text-slate-900">3. Bhera Service Area (M-2)</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">185 km · 150 kW</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-label text-label-md text-slate-900">4. Lahore Packages Mall Hub</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">375 km · 120 kW</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="apply-m2-filter" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Filter M-2 Stops on Map</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reserve / Charge Modal -->
+    <div id="modal-reserve" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-reserve-title">
+      <div class="bg-light-surface border border-slate-200 rounded-lg max-w-md w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">15-Minute Bay Hold</span>
+            <h2 id="modal-reserve-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">Reserve Charging Bay</h2>
+          </div>
+          <button id="close-reserve-modal" type="button" aria-label="Close reservation dialog" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-slate-100 text-slate-600">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="reserve-station-summary" class="p-gutter-md rounded-md bg-slate-50 border border-slate-200 text-body-sm text-slate-600"></div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-reserve" type="button" class="px-gutter-lg py-gutter-sm rounded border border-slate-300 bg-light-surface text-slate-900 hover:bg-slate-100">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button id="confirm-reserve" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Bay Hold</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- List Your Charger Modal -->
+    <div id="modal-host" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-host-title">
+      <div class="bg-light-surface border border-slate-200 rounded-lg max-w-md w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">VoltPak Host Network</span>
+            <h2 id="modal-host-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">List Your EV Charger</h2>
+          </div>
+          <button id="close-host-modal" type="button" aria-label="Close host dialog" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-slate-100 text-slate-600">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-slate-600">
+          Monetize commercial parking, fuel forecourts, or solar-backed home wallboxes across Pakistan with automated PKR/kWh billing.
+        </p>
+        <div class="flex flex-col gap-gutter-sm">
+          <input type="text" placeholder="Station or Plaza Name (e.g. Emporium Mall)" class="w-full px-3 py-2 rounded border border-slate-200 text-body-md text-slate-900 focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+          <input type="text" placeholder="City &amp; Connector Type (e.g. Lahore · GB/T 60kW)" class="w-full px-3 py-2 rounded border border-slate-200 text-body-md text-slate-900 focus:border-emerald-brand focus:ring-1 focus:ring-emerald-brand">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="submit-host" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Host Request</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STATIONS = [
+        {
+          id: "bhera-m2",
+          name: "Bhera Service Area Superhub",
+          address: "M-2 Motorway, Northbound & Southbound Plaza",
+          city: "Motorway M-2",
+          verified: true,
+          maxKw: 150,
+          connectors: [
+            { type: "CCS2", free: 3, total: 4 },
+            { type: "GB/T", free: 2, total: 2 }
+          ],
+          backup: true,
+          backupLabel: "Solar + Diesel Backup · Load-Shedding Proof",
+          ratePkr: 110,
+          pinX: 54,
+          pinY: 33
+        },
+        {
+          id: "packages-lhr",
+          name: "Packages Mall EV Plaza",
+          address: "Walton Road, Gate 3 Covered Parking, Lahore",
+          city: "Lahore",
+          verified: true,
+          maxKw: 120,
+          connectors: [
+            { type: "CCS2", free: 2, total: 2 },
+            { type: "GB/T", free: 1, total: 2 }
+          ],
+          backup: true,
+          backupLabel: "Solar + Gen Backup · Zero Downtime",
+          ratePkr: 95,
+          pinX: 73,
+          pinY: 48
+        },
+        {
+          id: "centaurus-isb",
+          name: "F-7 Markaz / Centaurus Rapid Hub",
+          address: "Jinnah Avenue, Sector F-7/G-8, Islamabad",
+          city: "Islamabad",
+          verified: true,
+          maxKw: 120,
+          connectors: [
+            { type: "GB/T", free: 2, total: 3 },
+            { type: "CCS2", free: 1, total: 2 }
+          ],
+          backup: true,
+          backupLabel: "Solar Array + Hybrid Inverter Backup",
+          ratePkr: 98,
+          pinX: 47,
+          pinY: 15
+        },
+        {
+          id: "kallar-kahar-m2",
+          name: "Kallar Kahar Salt Range Station",
+          address: "M-2 Motorway Rest Area, Chakwal District",
+          city: "Motorway M-2",
+          verified: true,
+          maxKw: 90,
+          connectors: [
+            { type: "GB/T", free: 1, total: 2 },
+            { type: "CCS2", free: 2, total: 2 }
+          ],
+          backup: true,
+          backupLabel: "Solar + Gen Backup · Load-Shedding Proof",
+          ratePkr: 108,
+          pinX: 49,
+          pinY: 25
+        },
+        {
+          id: "dolmen-khi",
+          name: "Dolmen Mall Clifton Charger",
+          address: "Marine Drive, Block 4 Clifton, Karachi",
+          city: "Karachi",
+          verified: true,
+          maxKw: 80,
+          connectors: [
+            { type: "CCS2", free: 2, total: 2 },
+            { type: "GB/T", free: 1, total: 1 }
+          ],
+          backup: true,
+          backupLabel: "Mall Solar + Heavy Gen Backup",
+          ratePkr: 102,
+          pinX: 16,
+          pinY: 83
+        },
+        {
+          id: "gulberg-lhr",
+          name: "Liberty Market Green Charge",
+          address: "Main Boulevard Gulberg III, Lahore",
+          city: "Lahore",
+          verified: true,
+          maxKw: 60,
+          connectors: [
+            { type: "GB/T", free: 2, total: 2 }
+          ],
+          backup: false,
+          backupLabel: "LESCO Grid Only (Scheduled Outage Risk)",
+          ratePkr: 84,
+          pinX: 83,
+          pinY: 42
+        },
+        {
+          id: "shahrah-faisal-khi",
+          name: "Shahrah-e-Faisal Tech Park",
+          address: "PECHS Block 6, Main Shahrah-e-Faisal, Karachi",
+          city: "Karachi",
+          verified: false,
+          maxKw: 22,
+          connectors: [
+            { type: "CCS2", free: 1, total: 2 },
+            { type: "GB/T", free: 1, total: 1 }
+          ],
+          backup: false,
+          backupLabel: "K-Electric Grid Only",
+          ratePkr: 78,
+          pinX: 29,
+          pinY: 79
+        }
+      ];
+
+      let state = {
+        search: "",
+        city: "all",
+        connector: null,
+        dcFast: false,
+        backupOnly: false,
+        selectedId: "bhera-m2",
+        zoom: 1
+      };
+
+      const listEl = document.getElementById("station-list");
+      const countEl = document.getElementById("station-count");
+      const pinsLayer = document.getElementById("map-pins-layer");
+      const popoverEl = document.getElementById("map-popover");
+      const searchInput = document.getElementById("search-input");
+
+      function getFilteredStations() {
+        const q = state.search.trim().toLowerCase();
+        return STATIONS.filter((st) => {
+          if (state.city !== "all" && st.city !== state.city) return false;
+          if (state.connector && !st.connectors.some((c) => c.type === state.connector)) return false;
+          if (state.dcFast && st.maxKw < 60) return false;
+          if (state.backupOnly && !st.backup) return false;
+          if (q) {
+            const hay = `${st.name} ${st.address} ${st.city}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderStations() {
+        const filtered = getFilteredStations();
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "station" : "stations"}`;
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[32px] text-slate-500" aria-hidden="true">ev_station</span>
+              <div class="flex flex-col gap-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-slate-900">No charging stations match your filters</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">Try clearing the DC Fast or Solar/Gen Backup toggle, or switch to All Cities.</p>
+              </div>
+              <button id="reset-filters-btn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-slate-900 text-light-on-primary hover:bg-slate-800 transition-colors">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset All Filters</span>
+              </button>
+            </div>
+          `;
+          document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+          pinsLayer.innerHTML = "";
+          popoverEl.innerHTML = "";
+          return;
+        }
+
+        if (!filtered.some((s) => s.id === state.selectedId)) {
+          state.selectedId = filtered[0].id;
+        }
+
+        listEl.innerHTML = filtered.map((st) => {
+          const isSelected = st.id === state.selectedId;
+          const borderClass = isSelected ? "border-emerald-brand ring-1 ring-emerald-brand" : "border-slate-200 hover:border-emerald-brand";
+          const verifiedHtml = st.verified
+            ? `<span class="inline-flex items-center gap-1 text-light-primary">
+                 <span class="material-symbols-outlined text-[16px] text-emerald-brand" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                 <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+               </span>`
+            : `<span class="inline-flex items-center gap-1 text-slate-600">
+                 <span data-design-text-token="label-sm" class="font-label text-label-sm">Community</span>
+               </span>`;
+
+          const connectorHtml = st.connectors.map((c) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-slate-900">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">${c.type}</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">${c.free}/${c.total} free</span>
+            </span>
+          `).join("");
+
+          const backupClass = st.backup ? "text-light-primary" : "text-amber-warning";
+          const backupIcon = st.backup ? "solar_power" : "power_off";
+
+          return `
+            <article
+              data-station-id="${st.id}"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="station-card cursor-pointer rounded-md border ${borderClass} bg-light-surface p-gutter-lg transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md"
+            >
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded bg-slate-100 text-slate-600">${st.city}</span>
+                    ${verifiedHtml}
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-slate-900">${st.name}</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">${st.address}</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded-full ${st.maxKw >= 60 ? "bg-slate-900 text-light-on-primary" : "bg-slate-200 text-slate-900"} tabular-nums shrink-0">${st.maxKw} kW</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                ${connectorHtml}
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1.5 ${backupClass}">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${backupIcon}</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">${st.backupLabel}</span>
+                </span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-slate-900 tabular-nums shrink-0">PKR ${st.ratePkr}/kWh</span>
+              </div>
+
+              <footer class="grid grid-cols-2 gap-gutter-sm pt-1">
+                <button data-action="directions" data-id="${st.id}" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded border border-slate-300 bg-light-surface text-slate-900 hover:bg-slate-100 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Directions</span>
+                </button>
+                <button data-action="reserve" data-id="${st.id}" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve / Charge</span>
+                </button>
+              </footer>
+            </article>
+          `;
+        }).join("");
+
+        // Render Map Pins
+        pinsLayer.innerHTML = filtered.map((st) => {
+          const isSelected = st.id === state.selectedId;
+          const isFast = st.maxKw >= 60;
+          const pinBg = isSelected
+            ? "bg-light-primary text-light-on-primary ring-4 ring-emerald-border scale-110 z-20"
+            : isFast
+              ? "bg-light-primary text-light-on-primary hover:bg-slate-900 z-10"
+              : "bg-slate-900 text-light-on-primary hover:bg-light-primary z-10";
+
+          return `
+            <button
+              type="button"
+              data-pin-id="${st.id}"
+              style="left: ${st.pinX}%; top: ${st.pinY}%; transform: translate(-50%, -50%);"
+              class="map-pin absolute inline-flex items-center gap-1 px-2.5 py-1 rounded-full shadow-md ${pinBg} transition-transform duration-state-change focus:outline-none"
+              aria-label="${st.name} (${st.maxKw} kW)"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${st.backup ? "bolt" : "ev_station"}</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">${st.maxKw} kW</span>
+            </button>
+          `;
+        }).join("");
+
+        // Render Floating Selected Station Popover
+        const active = filtered.find((s) => s.id === state.selectedId) || filtered[0];
+        popoverEl.innerHTML = `
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-slate-200 bg-light-surface p-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">${active.city} · ${active.verified ? "Verified Hub" : "Community"}</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-slate-900">${active.name}</h3>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2 py-0.5 rounded-full bg-slate-900 text-light-on-primary tabular-nums shrink-0">${active.maxKw} kW</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">${active.backupLabel} • PKR ${active.ratePkr}/kWh</p>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-900">${active.connectors.map(c => `${c.type} (${c.free}/${c.total})`).join(" · ")}</span>
+              <button data-action="reserve" data-id="${active.id}" type="button" class="px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-md font-label transition-colors">Reserve Bay</button>
+            </div>
+          </article>
+        `;
+
+        document.querySelectorAll(".station-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-action]");
+            if (btn) {
+              const id = btn.getAttribute("data-id");
+              const action = btn.getAttribute("data-action");
+              state.selectedId = id;
+              renderStations();
+              if (action === "reserve") openReserveModal(id);
+              return;
+            }
+            state.selectedId = card.getAttribute("data-station-id");
+            renderStations();
+          });
+        });
+
+        document.querySelectorAll(".map-pin").forEach((pin) => {
+          pin.addEventListener("click", () => {
+            state.selectedId = pin.getAttribute("data-pin-id");
+            renderStations();
+            const cardEl = document.querySelector(`.station-card[data-station-id="${state.selectedId}"]`);
+            if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        });
+
+        const popBtn = popoverEl.querySelector("button[data-action='reserve']");
+        if (popBtn) {
+          popBtn.addEventListener("click", () => openReserveModal(popBtn.getAttribute("data-id")));
+        }
+      }
+
+      function resetFilters() {
+        state.search = "";
+        state.city = "all";
+        state.connector = null;
+        state.dcFast = false;
+        state.backupOnly = false;
+        searchInput.value = "";
+        syncFilterUI();
+        renderStations();
+      }
+
+      function syncFilterUI() {
+        document.querySelectorAll(".city-pill").forEach((pill) => {
+          const active = pill.getAttribute("data-city") === state.city;
+          pill.setAttribute("aria-pressed", active ? "true" : "false");
+          pill.className = active
+            ? "city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-slate-900 text-light-on-primary transition-colors duration-state-change"
+            : "city-pill inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-state-change";
+        });
+
+        document.querySelectorAll(".connector-chip").forEach((chip) => {
+          const active = chip.getAttribute("data-connector") === state.connector;
+          chip.setAttribute("aria-pressed", active ? "true" : "false");
+          chip.className = active
+            ? "connector-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-emerald-brand bg-emerald-soft text-light-primary transition-colors duration-state-change"
+            : "connector-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-slate-200 bg-light-surface text-slate-900 hover:border-emerald-brand hover:bg-emerald-soft transition-colors duration-state-change";
+        });
+
+        setSwitchState("toggle-dc", state.dcFast);
+        setSwitchState("toggle-backup", state.backupOnly);
+      }
+
+      function setSwitchState(id, isOn) {
+        const btn = document.getElementById(id);
+        btn.setAttribute("aria-checked", isOn ? "true" : "false");
+        btn.classList.toggle("bg-light-primary", isOn);
+        btn.classList.toggle("bg-slate-300", !isOn);
+        const thumb = btn.querySelector(".toggle-thumb");
+        thumb.classList.toggle("translate-x-4", isOn);
+        thumb.classList.toggle("translate-x-0.5", !isOn);
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderStations();
+      });
+
+      document.querySelectorAll(".city-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.city = pill.getAttribute("data-city");
+          syncFilterUI();
+          renderStations();
+        });
+      });
+
+      document.querySelectorAll(".connector-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-connector");
+          state.connector = state.connector === val ? null : val;
+          syncFilterUI();
+          renderStations();
+        });
+      });
+
+      document.getElementById("toggle-dc").addEventListener("click", () => {
+        state.dcFast = !state.dcFast;
+        syncFilterUI();
+        renderStations();
+      });
+
+      document.getElementById("toggle-backup").addEventListener("click", () => {
+        state.backupOnly = !state.backupOnly;
+        syncFilterUI();
+        renderStations();
+      });
+
+      const modalM2 = document.getElementById("modal-m2");
+      const modalReserve = document.getElementById("modal-reserve");
+      const modalHost = document.getElementById("modal-host");
+
+      document.getElementById("btn-m2-planner").addEventListener("click", () => modalM2.classList.remove("hidden"));
+      document.getElementById("close-m2-modal").addEventListener("click", () => modalM2.classList.add("hidden"));
+      document.getElementById("apply-m2-filter").addEventListener("click", () => {
+        state.city = "Motorway M-2";
+        syncFilterUI();
+        renderStations();
+        modalM2.classList.add("hidden");
+      });
+
+      function openReserveModal(stationId) {
+        const st = STATIONS.find((s) => s.id === stationId);
+        if (!st) return;
+        document.getElementById("reserve-station-summary").innerHTML = `
+          <div class="font-title text-title-md text-slate-900 mb-1">${st.name}</div>
+          <div>${st.address}</div>
+          <div class="mt-2 font-mono text-mono-md text-light-primary">Max ${st.maxKw} kW · PKR ${st.ratePkr}/kWh</div>
+        `;
+        modalReserve.classList.remove("hidden");
+      }
+
+      document.getElementById("close-reserve-modal").addEventListener("click", () => modalReserve.classList.add("hidden"));
+      document.getElementById("cancel-reserve").addEventListener("click", () => modalReserve.classList.add("hidden"));
+      document.getElementById("confirm-reserve").addEventListener("click", () => modalReserve.classList.add("hidden"));
+
+      document.getElementById("btn-list-charger").addEventListener("click", () => modalHost.classList.remove("hidden"));
+      document.getElementById("close-host-modal").addEventListener("click", () => modalHost.classList.add("hidden"));
+      document.getElementById("submit-host").addEventListener("click", () => modalHost.classList.add("hidden"));
+
+      const vectorLayer = document.getElementById("map-vector-layer");
+      document.getElementById("map-zoom-in").addEventListener("click", () => {
+        state.zoom = Math.min(1.25, state.zoom + 0.1);
+        vectorLayer.style.transform = `scale(${state.zoom})`;
+      });
+      document.getElementById("map-zoom-out").addEventListener("click", () => {
+        state.zoom = Math.max(0.9, state.zoom - 0.1);
+        vectorLayer.style.transform = `scale(${state.zoom})`;
+      });
+      document.getElementById("map-recenter").addEventListener("click", () => {
+        state.zoom = 1;
+        vectorLayer.style.transform = "scale(1)";
+      });
+
+      renderStations();
+    })();
+  </script>
+
+
+</body></html>

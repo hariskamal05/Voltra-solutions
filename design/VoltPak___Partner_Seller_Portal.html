@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Seller Portal — VoltPak</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8a4fb90983a0d7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'emerald-soft': '#ECFDF5',
+        'emerald-border': '#A7F3D0',
+        'slate-900': '#0F172A',
+        'slate-800': '#1E293B',
+        'slate-600': '#475569',
+        'slate-500': '#64748B',
+        'slate-300': '#CBD5E1',
+        'slate-200': '#E2E8F0',
+        'slate-100': '#F1F5F9',
+        'slate-50': '#F8FAFC',
+        'amber-warning': '#B45309',
+        'amber-soft': '#FEF3C7',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#3E6753',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C0EDD3',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#A4D0B8',
+        'dark-on-secondary': '#0C3726',
+        'dark-secondary-container': '#28513E',
+        'dark-on-secondary-container': '#97C2AA',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-emerald-soft selection:text-light-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../voltpak-locator/VoltPakLocator.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100 transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Back to Locator</span>
+          </a>
+
+          <div class="h-5 w-px bg-slate-200 hidden sm:block" aria-hidden="true"></div>
+
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">VoltPak Partner Portal</span>
+        </div>
+
+        <a href="../partner-marketplace/PartnerMarketplace.html" class="inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded border border-slate-300 bg-light-surface text-slate-900 hover:bg-slate-100 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">View Marketplace</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Partner Header & KPIs -->
+      <section class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-emerald-soft text-light-primary">Verified Dealer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600">Lahore · Gulberg III Showroom</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-slate-900">Hub Motors &amp; EV Hardware</h1>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <div class="rounded border border-slate-200 bg-slate-50 px-gutter-lg py-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600 block">Active Listings</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-slate-900 tabular-nums">12</span>
+          </div>
+          <div class="rounded border border-emerald-border bg-emerald-soft px-gutter-lg py-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary block">Leads (30d)</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">28</span>
+          </div>
+          <div class="rounded border border-slate-200 bg-slate-50 px-gutter-lg py-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-600 block">Est. Pipeline</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-slate-900 tabular-nums">PKR 4.8M</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace: Left Inventory & Quick Add / Right Buyer Leads -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-gutter-xl items-start">
+
+        <!-- Left: Inventory Table + Quick Add -->
+        <div class="flex flex-col gap-gutter-xl">
+          <section class="rounded-md border border-slate-200 bg-light-surface overflow-hidden">
+            <div class="px-gutter-xl py-gutter-lg border-b border-slate-200 flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">Your Marketplace Inventory</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Live on VoltPak</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200">
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-slate-600 uppercase">Product / EV</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-slate-600 uppercase">Category</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-slate-600 uppercase">Price (PKR)</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-slate-600 uppercase">Leads</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-slate-600 uppercase">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pp-inventory" class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-title text-body-md text-slate-900">BYD Atto 3 Dynamic</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate-600">Electric SUV</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">8,990,000</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">14</td>
+                    <td class="px-gutter-lg py-gutter-md"><span class="px-2 py-0.5 rounded bg-emerald-soft text-light-primary font-label text-label-sm">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-title text-body-md text-slate-900">VoltPak Wallbox 7.4 kW</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate-600">Home Charger</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">165,000</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">9</td>
+                    <td class="px-gutter-lg py-gutter-md"><span class="px-2 py-0.5 rounded bg-emerald-soft text-light-primary font-label text-label-sm">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-title text-body-md text-slate-900">GB/T ↔ CCS2 Adapter</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate-600">DC Adapter</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">118,000</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">5</td>
+                    <td class="px-gutter-lg py-gutter-md"><span class="px-2 py-0.5 rounded bg-emerald-soft text-light-primary font-label text-label-sm">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Quick Add Listing Form -->
+          <section class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">Add New Vehicle or Product</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <input id="pp-title" type="text" placeholder="Product or EV Name" class="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900">
+              <select id="pp-cat" class="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md text-slate-900">
+                <option value="Electric SUV">Electric Car</option>
+                <option value="2-Wheeler">2-Wheeler</option>
+                <option value="Home Charger">Home Wallbox</option>
+                <option value="DC Adapter">Adapter / Cable</option>
+              </select>
+              <input id="pp-price" type="text" placeholder="Price (PKR)" class="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-body-md font-mono text-slate-900">
+            </div>
+            <button id="pp-add" type="button" class="self-start px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors">
+              Publish to Marketplace
+            </button>
+          </section>
+        </div>
+
+        <!-- Right: Buyer Leads -->
+        <aside class="rounded-md border border-slate-200 bg-light-surface p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-slate-900">Recent Buyer Leads</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded bg-emerald-soft text-light-primary">3 New</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded border border-slate-200 p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-slate-900">Bilal Ahmed</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Test Drive</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">BYD Atto 3 Dynamic · DHA Phase 5, Lahore</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-slate-900 pt-1">+92 321 4458910</span>
+            </div>
+
+            <div class="rounded border border-slate-200 p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-slate-900">Sanaullah Khan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Install Quote</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-600">VoltPak Wallbox 7.4 kW · F-10, Islamabad</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-slate-900 pt-1">+92 300 5519022</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("pp-add").addEventListener("click", () => {
+      const title = document.getElementById("pp-title").value.trim() || "Changan Lumin EV";
+      const cat = document.getElementById("pp-cat").value;
+      const price = document.getElementById("pp-price").value.trim() || "3,850,000";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="px-gutter-lg py-gutter-md font-title text-body-md text-slate-900">${title}</td>
+        <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate-600">${cat}</td>
+        <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">${price}</td>
+        <td class="px-gutter-lg py-gutter-md font-mono text-body-sm text-slate-900 tabular-nums">0</td>
+        <td class="px-gutter-lg py-gutter-md"><span class="px-2 py-0.5 rounded bg-emerald-soft text-light-primary font-label text-label-sm">Active</span></td>
+      `;
+      document.getElementById("pp-inventory").prepend(tr);
+      document.getElementById("pp-title").value = "";
+      document.getElementById("pp-price").value = "";
+    });
+  </script>
+
+
+</body></html>

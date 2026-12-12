@@ -1,0 +1,6 @@
+{
+  "name": "VoltPak — Pakistan EV Charging Network",
+  "description": "Locate EV charging stations across Pakistan, plan M-2 Motorway trips with solar and generator load-shedding backup telemetry, reserve bays, and explore verified EV partners.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

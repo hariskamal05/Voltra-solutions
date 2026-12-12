@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('voltra_theme');
+          var isDark = saved ? saved === 'dark' : true;
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>Voltra — Pakistan EV Charging Locator</title>
+    <meta
+      name="description"
+      content="Locate EV charging stations across Pakistan, plan Motorway trips with solar and generator load-shedding backup telemetry, reserve bays, and explore verified EV partners."
+    />
+    <meta property="og:title" content="Voltra — Pakistan EV Charging Locator" />
+    <meta
+      property="og:description"
+      content="Locate EV charging stations across Pakistan, plan Motorway trips with solar and generator load-shedding backup telemetry, reserve bays, and explore verified EV partners."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/voltra-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-background dark:bg-slate-950 text-light-on-background dark:text-slate-100 font-body antialiased selection:bg-emerald-soft dark:selection:bg-emerald-900/60 selection:text-light-primary dark:selection:text-dark-primary">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
